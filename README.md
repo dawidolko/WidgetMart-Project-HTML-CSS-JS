@@ -13,7 +13,7 @@ A shop front in plain HTML, CSS and JavaScript: a cart kept in the browser, live
 ![WebP](https://img.shields.io/badge/Images-WebP-0A84FF)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**Live:** [projekt2.dawidolko.pl](https://projekt2.dawidolko.pl) · **Polish version:** [README_POLISH.md](README_POLISH.md) · **Author:** Dawid Olko, Computer Science, student ID 125148
+**Live:** [projekt2.dawidolko.pl](https://projekt2.dawidolko.pl) · **Polish version:** [README_POLISH.md](README_POLISH.md) · **Author:** Dawid Olko, Computer Science
 
 <p align="center">
   <img src="docs/readme/demo.webp" alt="WidgetMart: a short scroll through the live site" width="80%">
