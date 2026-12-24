@@ -1,5 +1,6 @@
 /*
- * Stores the searched city
+ * Weather search of the home page. Asks OpenWeather for the current weather, the
+ * UV index and the five day forecast, and keeps the searched cities in localStorage.
  */
 var city = "";
 var searchCity = document.getElementById("search-city");
@@ -12,9 +13,6 @@ var currentWSpeed = document.getElementById("wind-speed");
 var currentUvindex = document.getElementById("uv-index");
 var sCity = [];
 
-/*
- * Checks whether the city is in the history
- */
 function find(c) {
   for (var i = 0; i < sCity.length; i++) {
     if (c.toUpperCase() === sCity[i]) {
@@ -26,9 +24,6 @@ function find(c) {
 
 var APIKey = "a0aca8a89948154a4182dcecc780b513";
 
-/*
- * Shows the current and future weather after a city is entered
- */
 function displayWeather(event) {
   event.preventDefault();
   if (searchCity.value.trim() !== "") {
@@ -37,9 +32,6 @@ function displayWeather(event) {
   }
 }
 
-/*
- * Calls the weather API
- */
 function currentWeather(city) {
   var queryURL =
     "https://api.openweathermap.org/data/2.5/weather?q=" +
@@ -68,9 +60,6 @@ function currentWeather(city) {
       UVIndex(response.coord.lon, response.coord.lat);
       forecast(response.id);
 
-      /*
-       * Save the city to the history
-       */
       sCity = JSON.parse(localStorage.getItem("cityname")) || [];
       if (find(city) > 0) {
         sCity.push(city.toUpperCase());
@@ -78,30 +67,18 @@ function currentWeather(city) {
         addToList(city);
       }
     } else if (xhr.status === 404) {
-      /*
-       * City not found
-       */
-      alert("Błąd: Nie znaleziono miasta. Spróbuj ponownie.");
+      alert("City not found. Please try again.");
     } else {
-      /*
-       * Other errors
-       */
-      console.log("Błąd: " + xhr.status);
-      alert("Wystąpił błąd podczas wyszukiwania miasta. Sprawdź połączenie internetowe lub spróbuj ponownie później.");
+      console.log("Error: " + xhr.status);
+      alert("The weather could not be loaded. Check your connection or try again later.");
     }
   };
   xhr.onerror = function () {
-    /*
-     * Network error
-     */
-    alert("Błąd sieci: Nie można nawiązać połączenia z serwerem.");
+    alert("Network error: the weather service did not answer.");
   };
   xhr.send();
 }
 
-/*
- * Fetches the UV index
- */
 function UVIndex(ln, lt) {
   var uvqURL = "https://api.openweathermap.org/data/2.5/uvi?appid=" + APIKey + "&lat=" + lt + "&lon=" + ln;
 
@@ -112,15 +89,12 @@ function UVIndex(ln, lt) {
       var response = JSON.parse(xhr.responseText);
       currentUvindex.innerHTML = response.value;
     } else {
-      console.log("Błąd: " + xhr.status);
+      console.log("Error: " + xhr.status);
     }
   };
   xhr.send();
 }
 
-/*
- * Shows the 5-day forecast
- */
 function forecast(cityid) {
   var dayover = false;
   var queryForcastURL = "https://api.openweathermap.org/data/2.5/forecast?id=" + cityid + "&appid=" + APIKey;
@@ -145,7 +119,7 @@ function forecast(cityid) {
         document.getElementById("fHumidity" + i).innerHTML = humidity + "%";
       }
     } else {
-      console.log("Błąd: " + xhr.status);
+      console.log("Error: " + xhr.status);
     }
   };
   xhr.send();
@@ -159,9 +133,6 @@ function addToList(c) {
   document.querySelector(".list-group").appendChild(listEl);
 }
 
-/*
- * Re-runs an earlier search when a history item is clicked
- */
 function invokePastSearch(event) {
   var liEl = event.target;
   if (liEl.matches("li")) {
@@ -170,9 +141,6 @@ function invokePastSearch(event) {
   }
 }
 
-/*
- * Loads the last city from the history
- */
 function loadLastCity() {
   document.querySelector("ul").innerHTML = "";
   var sCity = JSON.parse(localStorage.getItem("cityname"));
@@ -192,18 +160,12 @@ function clearHistory(event) {
   location.reload();
 }
 
-/*
- * Handle keydown on the city input
- */
 searchCity.addEventListener("keydown", function (event) {
   if (event.key === "Enter") {
     displayWeather(event);
   }
 });
 
-/*
- * Updated displayWeather that also handles the Enter key
- */
 function displayWeather(event) {
   if (event) {
     event.preventDefault();
@@ -214,9 +176,6 @@ function displayWeather(event) {
   }
 }
 
-/*
- * Event handlers
- */
 searchButton.addEventListener("click", displayWeather);
 document.addEventListener("click", invokePastSearch);
 window.addEventListener("load", loadLastCity);

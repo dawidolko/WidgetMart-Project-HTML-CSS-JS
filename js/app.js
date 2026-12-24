@@ -1,3 +1,10 @@
+/*
+ * Theme and quote box, used on every page. applyTheme keeps the page, the quote box
+ * and both theme buttons in step and remembers the choice; the click on .toggle is
+ * taken in the capture phase so that older listeners cannot revert it. The quote comes
+ * from DummyJSON, with a local list when the service does not answer. The box opens on
+ * wide screens and starts folded on phones, where it would cover the page.
+ */
 document.getElementById("toggle-theme").addEventListener("click", toggleTheme);
 
 document
@@ -8,23 +15,14 @@ document
   .getElementById("get-quote")
   .addEventListener("click", fetchRandomQuote);
 
-/*
- * Switches the theme (dark/light)
- */
 function applyTheme(isDark) {
   document.documentElement.classList.toggle("dark", isDark);
 
-  /*
-   * The chat window has its own dark style; keep it in sync with the page.
-   */
   const chatContainer = document.querySelector(".chat-container");
   if (chatContainer) {
     chatContainer.classList.toggle("dark-mode", isDark);
   }
 
-  /*
-   * Both buttons (navbar and chat) show the same state.
-   */
   const chatButton = document.getElementById("toggle-theme");
   if (chatButton) {
     chatButton.textContent = isDark ? "bright mode" : "change theme";
@@ -40,10 +38,6 @@ function applyTheme(isDark) {
   try {
     localStorage.setItem("theme", isDark ? "dark" : "light");
   } catch (e) {
-    /*
-     * A private browser window can block saving: the theme still works, it just
-     * will not be remembered.
-     */
   }
 }
 
@@ -51,14 +45,6 @@ function toggleTheme() {
   applyTheme(!document.documentElement.classList.contains("dark"));
 }
 
-/*
- * The navbar button goes through the same function as the chat button.
- *
- * It used to be handled by a separate listener in `clock.js` that only changed
- * the class on <html>: the chat window stayed light and the labels of the two
- * buttons went out of sync. We register in the capture phase and stop the event
- * so that listener does not revert the change.
- */
 document.addEventListener(
   "click",
   function (event) {
@@ -71,9 +57,6 @@ document.addEventListener(
   true
 );
 
-/*
- * Restores the remembered theme on page entry.
- */
 (function restoreTheme() {
   let saved = null;
   try {
@@ -87,9 +70,6 @@ document.addEventListener(
   }
 })();
 
-/*
- * Expands or collapses the chat container
- */
 function toggleChat() {
   const chatContainer = document.querySelector(".chat-container");
   const chatContent = document.querySelector(".chat-content");
@@ -104,27 +84,12 @@ function toggleChat() {
     ? "translateY(0)"
     : "translateY(calc(100% - 50px))";
 
-  /*
-   * Devices up to 600px wide
-   */
   if (window.innerWidth <= 600) {
     if (isExpanded) {
-      /*
-       * Expand the chat container to the full view
-       */
-      /*
-       * Restore the standard width
-       */
       chatContainer.style.width = "350px";
       chatHeaderSpan.style.display = "block";
       toggleThemeButton.style.display = "block";
     } else {
-      /*
-       * Collapse the chat container to show only the '+' button
-       */
-      /*
-       * Minimum width
-       */
       chatContainer.style.width = "70px";
       chatHeaderSpan.style.display = "none";
       toggleThemeButton.style.display = "none";
@@ -137,21 +102,12 @@ function toggleChat() {
   expandCollapseBtn.textContent = isExpanded ? "−" : "+";
 }
 
-/*
- * Shows the proverb and handles navigation
- */
 function displayProverbAndNavigate(data) {
   const quoteDisplay = document.getElementById("quote-display");
-  quoteDisplay.textContent = `"${data.content}" — ${data.author}`;
-  /*
-   * Use the BOM to navigate the page (hash)
-   */
+  quoteDisplay.textContent = `"${data.content}", ${data.author}`;
   window.location.hash = "quote";
 }
 
-/*
- * Local quote fallback
- */
 const localQuotes = [
   {
     content: "The only way to do great work is to love what you do.",
@@ -190,14 +146,8 @@ const localQuotes = [
   },
 ];
 
-/*
- * Returns a Promise fetching a quote from the API
- */
 function fetchQuote() {
   return new Promise((resolve, reject) => {
-    /*
-     * First API: DummyJSON (no CORS issues)
-     */
     fetch("https://dummyjson.com/quotes/random")
       .then((response) => {
         if (!response.ok) throw new Error("Primary API failed");
@@ -212,9 +162,6 @@ function fetchQuote() {
       })
       .catch((error) => {
         console.warn("Primary API failed, using local quotes:", error);
-        /*
-         * Local fallback: random quote from the array
-         */
         const randomQuote =
           localQuotes[Math.floor(Math.random() * localQuotes.length)];
         resolve(randomQuote);
@@ -222,9 +169,6 @@ function fetchQuote() {
   });
 }
 
-/*
- * Fetches a random quote and changes the background
- */
 async function fetchRandomQuote() {
   const chatContainer = document.querySelector(".chat-container");
   const quoteDisplay = document.getElementById("quote-display");
@@ -233,25 +177,19 @@ async function fetchRandomQuote() {
 
   try {
     const data = await fetchQuote();
-    quoteDisplay.textContent = `"${data.content}" — ${data.author}`;
+    quoteDisplay.textContent = `"${data.content}", ${data.author}`;
     quoteDisplay.classList.add("quote-style");
-    /*
-     * Success: orange background
-     */
     chatContainer.style.backgroundColor = "#7c4200";
   } catch (error) {
     quoteDisplay.textContent = "Could not fetch quote. Please try again later.";
     console.error("Error fetching random quote:", error);
-    /*
-     * Failure: restore the standard background colour
-     */
     chatContainer.style.backgroundColor = "";
   }
 }
 
-/*
- * Run toggleChat on DOMContentLoaded
- */
 window.addEventListener("DOMContentLoaded", () => {
   toggleChat();
+  if (window.innerWidth <= 600) {
+    toggleChat();
+  }
 });
