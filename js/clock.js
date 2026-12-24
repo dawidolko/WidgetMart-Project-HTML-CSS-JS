@@ -1,17 +1,16 @@
+/*
+ * Clock of the home page and the saved meeting time.
+ * The time picked in the two selects is kept in localStorage under umowiona_wizyta;
+ * the reminder button shows it again. The click on .toggle is handled in app.js.
+ */
 let container = document.getElementById("container"),
     content = document.getElementById("content"),
     message = document.getElementById("message"),
     button = document.getElementById("button"),
     button2 = document.getElementById("button2");
 
-/*
- * Check whether a booked appointment is stored in localStorage
- */
 const umowionaWizyta = localStorage.getItem('umowiona_wizyta');
 if (!umowionaWizyta) {
-    /*
-     * Hide button 2 when no appointment is booked
-     */
     button2.style.display = "none";
 }
 
@@ -21,22 +20,13 @@ button.addEventListener("click", function () {
 
     localStorage.setItem('umowiona_wizyta', `${input_hour}:${input_minutes}`);
 
-    message.innerHTML = `Chcę się spotkać o <b>${input_hour}:${input_minutes}</b> <br> (uzgodnione z kim trzeba) <br> zapraszam przed tą godziną <br> Dawid Olko:)`;
+    message.innerHTML = `Meeting time saved: <b>${input_hour}:${input_minutes}</b> <br> It stays in this browser only.`;
 
-    /*
-     * Show the message container
-     */
     content.style.display = "flex"; 
     content.style.justifyContent = "center";
     
-    /*
-     * Hide the container with the hour and minute selects
-     */
     container.style.display = "none";
 
-    /*
-     * Show button 2 once the appointment is booked
-     */
     button2.style.display = "block";
     setTimeout(function () {
         content.style.display = "none"; 
@@ -45,13 +35,9 @@ button.addEventListener("click", function () {
 });
 
 button2.addEventListener("click", function () {
-    alert(`Przypomnienie umówionej wizyty o godzinie ${umowionaWizyta}`);
+    alert(`Your saved meeting time is ${localStorage.getItem('umowiona_wizyta')}.`);
 });
 
-/*
- * The rest of the code handles the clock and the light/dark theme switch; it is
- * not related to the appointment feature.
- */
 const hourElement = document.querySelector(".hour");
 const minuteElement = document.querySelector(".minute");
 const secondElement = document.querySelector(".second");
@@ -60,27 +46,27 @@ const dateElement = document.querySelector(".date");
 const toggle = document.querySelector(".toggle");
 
 const days = [
-    "Niedziela",
-    "Poniedziałek",
-    "Wtorek",
-    "Środa",
-    "Czwartek",
-    "Piątek",
-    "Sobota",
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
 ];
 const months = [
-    "Sty",
-    "Lut",
+    "Jan",
+    "Feb",
     "Mar",
-    "Kwi",
-    "Maj",
-    "Cze",
-    "Lip",
-    "Sie",
-    "Wrz",
-    "Paz",
-    "Lis",
-    "Gru",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
 ];
 
 toggle.addEventListener("click", (e) => {

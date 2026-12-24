@@ -1,3 +1,8 @@
+/*
+ * Cart kept in localStorage: adding, listing and removing items, the counter in
+ * the menu and the checks of the sample checkout form. No data leaves the browser.
+ * The phone number is checked against nine digits, the card against sixteen.
+ */
 function addToCart(buttonElement) {
     const name = buttonElement.getAttribute('data-name');
     const price = parseFloat(buttonElement.getAttribute('data-price'));
@@ -15,9 +20,6 @@ function displayCart() {
     let totalPrice = 0;
 
     let cart = JSON.parse(localStorage.getItem('cart')) || [];
-    /*
-     * Clear existing items
-     */
     cartItems.innerHTML = '';
 
     cart.forEach((item, index) => {
@@ -65,48 +67,35 @@ function validateAndCheckout() {
     const cardYYYY = document.getElementById('cardYYYY').value.trim();
     const cardCVV = document.getElementById('cardCVV').value.trim();
 
-    /*
-     * Validate the phone number (example assumes the Polish format)
-     */
     const phoneRegex = /^[0-9]{9}$/;
     if (!phoneRegex.test(phone)) {
-        alert('Proszę podać poprawny numer telefonu.');
+        alert('Please enter a phone number with nine digits.');
         return;
     }
 
-    /*
-     * Validate the address (more elaborate checks could be added here)
-     */
     if (address.length < 5) {
-        alert('Proszę podać poprawny adres.');
+        alert('Please enter a full address.');
         return;
     }
 
     const cardNumberRegex = /^[0-9]{16}$/;
     if (!cardNumberRegex.test(cardNumber)) {
-        alert('Proszę podać poprawny numer karty.');
+        alert('Please enter a card number with sixteen digits.');
         return;
     }
 
-    /*
-     * Validate the card expiry date
-     */
     if (!(cardMM >= 1 && cardMM <= 12 && cardYYYY >= new Date().getFullYear())) {
-        alert('Proszę podać poprawną datę ważności karty.');
+        alert('Please enter a valid expiry date.');
         return;
     }
 
     const cvvRegex = /^[0-9]{3}$/;
     if (!cvvRegex.test(cardCVV)) {
-        alert('Proszę podać poprawny kod CVV.');
+        alert('Please enter a CVV code with three digits.');
         return;
     }
 
-    alert('Zakupy zrealizowane. Więcej informacji na mailu/sms.');
-
-    /*
-     * Payment handling, sending data to the server, etc. can be added here.
-     */
+    alert('This is a sample shop, so no order was placed. Your cart is empty again.');
 
     localStorage.removeItem('cart');
     displayCart();

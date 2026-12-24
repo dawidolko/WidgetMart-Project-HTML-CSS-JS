@@ -5,22 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; img-src &#x27;self&#x27; data: https://openweathermap.org; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; script-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://api.openweathermap.org https://dummyjson.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>Frequently Asked Questions | WidgetMart Shop Demo</title>
-    <meta name="description" content="Frequently asked questions about orders, delivery addresses, warranty, free shipping and tracking on the WidgetMart demo shop." />
+    <title>Online Shop FAQ Page Example | WidgetMart</title>
+    <meta name="description" content="Sample questions and answers for an online shop about delivery, warranty, tracking, returns and payment, in sections that open with one click." />
     <link rel="canonical" href="https://projekt2.dawidolko.pl/faq.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="WidgetMart" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Frequently Asked Questions | WidgetMart Shop Demo" />
-    <meta property="og:description" content="Frequently asked questions about orders, delivery addresses, warranty, free shipping and tracking on the WidgetMart demo shop." />
+    <meta property="og:title" content="Online Shop FAQ Page Example | WidgetMart" />
+    <meta property="og:description" content="Sample questions and answers for an online shop about delivery, warranty, tracking, returns and payment, in sections that open with one click." />
     <meta property="og:url" content="https://projekt2.dawidolko.pl/faq.html" />
     <meta property="og:image" content="https://projekt2.dawidolko.pl/img/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="WidgetMart preview" />
+    <meta property="og:image:alt" content="Orange and red clouds at sunset" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Frequently Asked Questions | WidgetMart Shop Demo" />
-    <meta name="twitter:description" content="Frequently asked questions about orders, delivery addresses, warranty, free shipping and tracking on the WidgetMart demo shop." />
+    <meta name="twitter:title" content="Online Shop FAQ Page Example | WidgetMart" />
+    <meta name="twitter:description" content="Sample questions and answers for an online shop about delivery, warranty, tracking, returns and payment, in sections that open with one click." />
     <meta name="twitter:image" content="https://projekt2.dawidolko.pl/img/og-image.jpg" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WidgetMart","item":"https://projekt2.dawidolko.pl/"},{"@type":"ListItem","position":2,"name":"Frequently Asked Questions","item":"https://projekt2.dawidolko.pl/faq.html"}]}</script>
 <link rel="icon" href="img/icon.webp" type="image/webp" />
@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="css/a11y.css" />
     <script src="/a11y/a11y-panel.js" data-accent="#1d4ed8" defer></script>
     <link rel="stylesheet" href="/css/support.css" />
+    <link rel="stylesheet" href="/css/polish.css" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script src="/pwa.js" defer></script>
@@ -41,9 +42,6 @@
       <nav>
         <div id="nav">
           <label id="hamburger" for="toggle">☰</label>
-          <!--
-            Hamburger menu button for responsive layouts
-          -->
           <input type="checkbox" id="toggle" aria-label="Toggle navigation menu" />
           <ol id="menu">
             <li class="menuItem">
@@ -136,7 +134,7 @@
                     loading="lazy"
                     width="25"
                     height="25" />
-                  <rt>CONCACT</rt>
+                  <rt>CONTACT</rt>
                 </ruby></a
               >
             </li>
@@ -399,9 +397,7 @@
     </header>
     <main id="main-content" class="faq-main" tabindex="-1">
       <div id="container" class="container">
-        <button style="display: none" id="button" class="button">
-          Potwierdź godzinę !
-        </button>
+        <button style="display: none" id="button" class="button">Confirm the time</button>
       </div>
 
       <aside class="chat-container" aria-label="Chat">
@@ -608,17 +604,14 @@
       <div class="footer">
         <p>
           The rights to the navbar icons belong to
-          <a href="https://www.flaticon.com/" class="footer__link">FLATION</a>
+          <a href="https://www.flaticon.com/" class="footer__link">Flaticon</a>
         </p>
         <p class="footer__text">
-          All rights reserved &copy; 2023 Lorem ipsum |
+          All rights reserved &copy; 2023 WidgetMart |
           <a href="./privacy.html" class="footer__link">Privacy Policy</a>
         </p>
       </div>
       <div>
-        <!--
-          Additional information or links
-        -->
         <p>
           <a href="https://jigsaw.w3.org/css-validator/check/referer" target="_blank" rel="noopener noreferrer">Valid CSS</a>
         </p>

@@ -5,30 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; img-src &#x27;self&#x27; data: https://openweathermap.org; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; script-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://api.openweathermap.org https://dummyjson.com; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>Contact Us | WidgetMart Interactive Shop Demo</title>
-    <meta name="description" content="The contact page of WidgetMart has a validated form for name, email, date, phone and message, with a browser-side confirmation." />
+    <title>Contact Form Demo in HTML and JavaScript | WidgetMart</title>
+    <meta name="description" content="A contact form demo with name, email, date, phone and message fields that the browser checks before it shows a short confirmation." />
     <link rel="canonical" href="https://projekt2.dawidolko.pl/contact.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="WidgetMart" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Contact Us | WidgetMart Interactive Shop Demo" />
-    <meta property="og:description" content="The contact page of WidgetMart has a validated form for name, email, date, phone and message, with a browser-side confirmation." />
+    <meta property="og:title" content="Contact Form Demo in HTML and JavaScript | WidgetMart" />
+    <meta property="og:description" content="A contact form demo with name, email, date, phone and message fields that the browser checks before it shows a short confirmation." />
     <meta property="og:url" content="https://projekt2.dawidolko.pl/contact.html" />
     <meta property="og:image" content="https://projekt2.dawidolko.pl/img/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="WidgetMart preview" />
+    <meta property="og:image:alt" content="Orange and red clouds at sunset" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Contact Us | WidgetMart Interactive Shop Demo" />
-    <meta name="twitter:description" content="The contact page of WidgetMart has a validated form for name, email, date, phone and message, with a browser-side confirmation." />
+    <meta name="twitter:title" content="Contact Form Demo in HTML and JavaScript | WidgetMart" />
+    <meta name="twitter:description" content="A contact form demo with name, email, date, phone and message fields that the browser checks before it shows a short confirmation." />
     <meta name="twitter:image" content="https://projekt2.dawidolko.pl/img/og-image.jpg" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WidgetMart","item":"https://projekt2.dawidolko.pl/"},{"@type":"ListItem","position":2,"name":"Contact Us","item":"https://projekt2.dawidolko.pl/contact.html"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WidgetMart","item":"https://projekt2.dawidolko.pl/"},{"@type":"ListItem","position":2,"name":"Contact us","item":"https://projekt2.dawidolko.pl/contact.html"}]}</script>
 <link rel="icon" href="img/icon.webp" type="image/webp" />
     <link rel="stylesheet" href="css/styleContact.css" />
     <link rel="stylesheet" href="css/fonts.css" />
     <link rel="stylesheet" href="css/a11y.css" />
     <script src="/a11y/a11y-panel.js" data-accent="#1d4ed8" defer></script>
     <link rel="stylesheet" href="/css/support.css" />
+    <link rel="stylesheet" href="/css/polish.css" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script src="/pwa.js" defer></script>
@@ -41,9 +42,6 @@
       <nav>
         <div id="nav">
           <label id="hamburger" for="toggle">☰</label>
-          <!--
-            Hamburger menu button for responsive layouts
-          -->
           <input type="checkbox" id="toggle" aria-label="Toggle navigation menu" />
           <ol id="menu">
             <li class="menuItem">
@@ -136,7 +134,7 @@
                     loading="lazy"
                     width="25"
                     height="25" />
-                  <rt>CONCACT</rt>
+                  <rt>CONTACT</rt>
                 </ruby></a
               >
             </li>
@@ -399,9 +397,7 @@
     </header>
     <main id="main-content" tabindex="-1">
       <div id="container" class="container">
-        <button style="display: none" id="button" class="button">
-          Potwierdź godzinę !
-        </button>
+        <button style="display: none" id="button" class="button">Confirm the time</button>
       </div>
 
       <aside class="chat-container" aria-label="Chat">
@@ -424,7 +420,6 @@
           <p>
             <input
               type="text"
-              name="name"
               aria-label="Your name"
               placeholder="Write your name here..."
               title="Please fill out this field."
@@ -433,7 +428,6 @@
           <p>
             <input
               type="email"
-              name="email"
               aria-label="Your email address"
               placeholder="Let us know how to contact you back..."
               title="Please fill out this field."
@@ -442,7 +436,6 @@
           <p>
             <input
               type="date"
-              name="dob"
               aria-label="Date"
               title="Please fill out this field."
               required />
@@ -450,7 +443,6 @@
           <p>
             <input
               type="tel"
-              name="phone"
               aria-label="Phone number"
               placeholder="Your phone number..."
               pattern="[0-9]{3}-[0-9]{3}-[0-9]{3}"
@@ -459,7 +451,6 @@
           </p>
           <p>
             <textarea
-              name="message"
               aria-label="Your message"
               placeholder="What would you like to tell us..."
               title="Please fill out this field."
@@ -475,7 +466,7 @@
       </section>
       <div id="thankyou">
         <div class="thankyou-content">
-          <p>Udało ci się wysłać wiadomość. Miłego dnia!</p>
+          <p>Thank you. This is a sample form, so no message was sent. Have a nice day!</p>
         </div>
       </div>
     </main>
@@ -526,17 +517,14 @@
       <div class="footer">
         <p>
           The rights to the navbar icons belong to
-          <a href="https://www.flaticon.com/" class="footer__link">FLATION</a>
+          <a href="https://www.flaticon.com/" class="footer__link">Flaticon</a>
         </p>
         <p class="footer__text">
-          All rights reserved &copy; 2023 Lorem ipsum |
+          All rights reserved &copy; 2023 WidgetMart |
           <a href="./privacy.html" class="footer__link">Privacy Policy</a>
         </p>
       </div>
       <div>
-        <!--
-          Additional information or links
-        -->
         <p>
           <a href="https://jigsaw.w3.org/css-validator/check/referer" target="_blank" rel="noopener noreferrer">Valid CSS</a>
         </p>
