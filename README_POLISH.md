@@ -2,7 +2,7 @@
 
 # Praca projektowa technologie internetowe
 
-## Responsywna strona HTML/CSS/JS Wzorcowy Serwis Internetowy z zaawansowanym koszykiem oraz z wykorzystaniem API [link](https://openweathermap.org)
+## Responsywna strona HTML/CSS/JS Wzorcowy Serwis Internetowy z zaawansowanym koszykiem oraz z wykorzystaniem API [link](https://open-meteo.com)
 
 ### Prowadzący: mgr inż. Marcin Mrukowicz
 
