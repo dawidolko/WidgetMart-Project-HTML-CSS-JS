@@ -9,7 +9,7 @@ A shop front in plain HTML, CSS and JavaScript: a cart kept in the browser, live
 ![HTML5](https://img.shields.io/badge/HTML5-semantic-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-per%20page-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
-![OpenWeatherMap](https://img.shields.io/badge/OpenWeatherMap-API-EB6E4B?logo=openweathermap&logoColor=white)
+![Open-Meteo](https://img.shields.io/badge/Open--Meteo-API-EB6E4B)
 ![WebP](https://img.shields.io/badge/Images-WebP-0A84FF)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
@@ -24,7 +24,6 @@ A shop front in plain HTML, CSS and JavaScript: a cart kept in the browser, live
 ### Prerequisites
 
 - Any static web server (ES modules need `http://`, not `file://`)
-- An OpenWeatherMap API key for the weather panel
 
 ### 1. Clone the repository
 
@@ -33,11 +32,7 @@ git clone https://github.com/dawidolko/WidgetMart-Project-HTML-CSS-JS.git
 cd WidgetMart-Project-HTML-CSS-JS
 ```
 
-### 2. Add your API key
-
-Set `APIKey` in `js/api.js` to your own OpenWeatherMap key.
-
-### 3. Serve it
+### 2. Serve it
 
 ```bash
 python3 -m http.server    # http://localhost:8000
@@ -52,7 +47,7 @@ WidgetMart-Project-HTML-CSS-JS/
 ├── js/
 │   ├── app.js             # shared page behaviour
 │   ├── cart.js            # basket in localStorage, counter, removal
-│   ├── api.js             # OpenWeatherMap: weather, UV index, search history
+│   ├── api.js             # Open-Meteo: weather, UV index, search history
 │   ├── NoteManager.js     # ES module class for notes
 │   ├── clock.js           # live clock and appointment reminder
 │   ├── darkbrightness.js  # theme switch, remembered

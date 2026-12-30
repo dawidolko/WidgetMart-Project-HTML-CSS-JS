@@ -1,6 +1,7 @@
 /*
- * Weather search of the home page. Asks OpenWeather for the current weather, the
- * UV index and the five day forecast, and keeps the searched cities in localStorage.
+ * Weather search of the home page. Asks Open-Meteo, which is free and needs no key, for the place, the current
+ * weather, the highest UV index of the day and the next five days. The searched cities stay in localStorage. The
+ * icons are our own files in img/weather, picked by the WMO weather code.
  */
 var city = "";
 var searchCity = document.getElementById("search-city");
@@ -22,107 +23,92 @@ function find(c) {
   return 1;
 }
 
-var APIKey = "a0aca8a89948154a4182dcecc780b513";
+var ICONS = [
+  { name: "clear", text: "Clear sky", codes: [0] },
+  { name: "partly", text: "Partly cloudy", codes: [1, 2] },
+  { name: "cloudy", text: "Overcast", codes: [3] },
+  { name: "fog", text: "Fog", codes: [45, 48] },
+  { name: "rain", text: "Rain", codes: [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82] },
+  { name: "snow", text: "Snow", codes: [71, 73, 75, 77, 85, 86] },
+  { name: "storm", text: "Thunderstorm", codes: [95, 96, 99] }
+];
 
-function displayWeather(event) {
-  event.preventDefault();
-  if (searchCity.value.trim() !== "") {
-    city = searchCity.value.trim();
-    currentWeather(city);
+function weatherIcon(code, size) {
+  var icon = ICONS.find(function (entry) {
+    return entry.codes.includes(code);
+  }) || ICONS[2];
+  var img = document.createElement("img");
+  img.src = "img/weather/" + icon.name + ".svg";
+  img.alt = icon.text;
+  img.width = size;
+  img.height = size;
+  return img;
+}
+
+function dayText(date) {
+  return new Date(date + "T12:00").toLocaleDateString();
+}
+
+async function getJSON(url, params) {
+  var response = await fetch(url + "?" + new URLSearchParams(params));
+  if (!response.ok) {
+    throw new Error("Open-Meteo answered " + response.status);
+  }
+  return response.json();
+}
+
+async function currentWeather(city) {
+  try {
+    var found = await getJSON("https://geocoding-api.open-meteo.com/v1/search", { name: city, count: 1, language: "en" });
+    if (!found.results) {
+      alert("City not found. Please try again.");
+      return;
+    }
+    var place = found.results[0];
+    var weather = await getJSON("https://api.open-meteo.com/v1/forecast", {
+      latitude: place.latitude,
+      longitude: place.longitude,
+      current: "temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code",
+      daily: "weather_code,temperature_2m_max,relative_humidity_2m_mean,uv_index_max",
+      wind_speed_unit: "mph",
+      timezone: "auto",
+      forecast_days: 6
+    });
+    showCurrent(place.name, weather);
+    showForecast(weather.daily);
+    remember(city);
+  } catch (error) {
+    console.log(error);
+    alert("The weather could not be loaded. Check your connection or try again later.");
   }
 }
 
-function currentWeather(city) {
-  var queryURL =
-    "https://api.openweathermap.org/data/2.5/weather?q=" +
-    city +
-    "&APPID=" +
-    APIKey;
-
-  var xhr = new XMLHttpRequest();
-  xhr.open("GET", queryURL, true);
-  xhr.onload = function () {
-    if (xhr.status === 200) {
-      var response = JSON.parse(xhr.responseText);
-
-      var weatherIcon = response.weather[0].icon;
-      var iconURL = "https://openweathermap.org/img/wn/" + weatherIcon + "@2x.png";
-
-      var date = new Date(response.dt * 1000).toLocaleDateString();
-
-      currentCity.innerHTML = response.name + " (" + date + ") " + "<img src=" + iconURL + ">";
-      var tempF = (response.main.temp - 273.15);
-      currentTemperature.innerHTML = tempF.toFixed(2) + "&#8451";
-      currentHumidity.innerHTML = response.main.humidity + "%";
-      var ws = response.wind.speed;
-      var windSmph = (ws * 2.237).toFixed(1);
-      currentWSpeed.innerHTML = windSmph + "MPH";
-      UVIndex(response.coord.lon, response.coord.lat);
-      forecast(response.id);
-
-      sCity = JSON.parse(localStorage.getItem("cityname")) || [];
-      if (find(city) > 0) {
-        sCity.push(city.toUpperCase());
-        localStorage.setItem("cityname", JSON.stringify(sCity));
-        addToList(city);
-      }
-    } else if (xhr.status === 404) {
-      alert("City not found. Please try again.");
-    } else {
-      console.log("Error: " + xhr.status);
-      alert("The weather could not be loaded. Check your connection or try again later.");
-    }
-  };
-  xhr.onerror = function () {
-    alert("Network error: the weather service did not answer.");
-  };
-  xhr.send();
+function showCurrent(name, weather) {
+  var now = weather.current;
+  currentCity.replaceChildren(name + " (" + dayText(weather.daily.time[0]) + ") ", weatherIcon(now.weather_code, 50));
+  currentTemperature.textContent = now.temperature_2m.toFixed(1) + " \u2103";
+  currentHumidity.textContent = now.relative_humidity_2m + "%";
+  currentWSpeed.textContent = now.wind_speed_10m.toFixed(1) + " MPH";
+  currentUvindex.textContent = weather.daily.uv_index_max[0];
 }
 
-function UVIndex(ln, lt) {
-  var uvqURL = "https://api.openweathermap.org/data/2.5/uvi?appid=" + APIKey + "&lat=" + lt + "&lon=" + ln;
-
-  var xhr = new XMLHttpRequest();
-  xhr.open("GET", uvqURL, true);
-  xhr.onload = function () {
-    if (xhr.status === 200) {
-      var response = JSON.parse(xhr.responseText);
-      currentUvindex.innerHTML = response.value;
-    } else {
-      console.log("Error: " + xhr.status);
-    }
-  };
-  xhr.send();
+function showForecast(daily) {
+  for (var i = 0; i < 5; i++) {
+    var day = i + 1;
+    document.getElementById("fDate" + i).textContent = dayText(daily.time[day]);
+    document.getElementById("fImg" + i).replaceChildren(weatherIcon(daily.weather_code[day], 50));
+    document.getElementById("fTemp" + i).textContent = daily.temperature_2m_max[day].toFixed(1) + " \u2103";
+    document.getElementById("fHumidity" + i).textContent = daily.relative_humidity_2m_mean[day] + "%";
+  }
 }
 
-function forecast(cityid) {
-  var dayover = false;
-  var queryForcastURL = "https://api.openweathermap.org/data/2.5/forecast?id=" + cityid + "&appid=" + APIKey;
-
-  var xhr = new XMLHttpRequest();
-  xhr.open("GET", queryForcastURL, true);
-  xhr.onload = function () {
-    if (xhr.status === 200) {
-      var response = JSON.parse(xhr.responseText);
-
-      for (var i = 0; i < 5; i++) {
-        var date = new Date(response.list[((i + 1) * 8) - 1].dt * 1000).toLocaleDateString();
-        var iconCode = response.list[((i + 1) * 8) - 1].weather[0].icon;
-        var iconURL = "https://openweathermap.org/img/wn/" + iconCode + ".png";
-        var tempK = response.list[((i + 1) * 8) - 1].main.temp;
-        var tempF = ((tempK - 273.5)).toFixed(2);
-        var humidity = response.list[((i + 1) * 8) - 1].main.humidity;
-
-        document.getElementById("fDate" + i).innerHTML = date;
-        document.getElementById("fImg" + i).innerHTML = "<img src=" + iconURL + ">";
-        document.getElementById("fTemp" + i).innerHTML = tempF + "&#8451";
-        document.getElementById("fHumidity" + i).innerHTML = humidity + "%";
-      }
-    } else {
-      console.log("Error: " + xhr.status);
-    }
-  };
-  xhr.send();
+function remember(city) {
+  sCity = JSON.parse(localStorage.getItem("cityname")) || [];
+  if (find(city) > 0) {
+    sCity.push(city.toUpperCase());
+    localStorage.setItem("cityname", JSON.stringify(sCity));
+    addToList(city);
+  }
 }
 
 function addToList(c) {
