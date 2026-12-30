@@ -4,6 +4,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+- The share pictures carry the new dawidolko.pl logo.
 - Shared links have a new picture: the page itself above a band with the logo, the name and the address.
 
 ## 5.1 (2026-12-07)
