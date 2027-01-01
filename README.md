@@ -19,7 +19,7 @@ A shop front in plain HTML, CSS and JavaScript: a cart kept in the browser, live
   <img src="docs/readme/demo.webp" alt="WidgetMart: a short scroll through the live site" width="80%">
 </p>
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -38,7 +38,7 @@ cd WidgetMart-Project-HTML-CSS-JS
 python3 -m http.server    # http://localhost:8000
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 WidgetMart-Project-HTML-CSS-JS/
@@ -58,8 +58,6 @@ WidgetMart-Project-HTML-CSS-JS/
 └── docs/                  # course documentation
 ```
 
----
-
 ## Contents
 
 1. [Title page](#1-title-page)
@@ -69,8 +67,6 @@ WidgetMart-Project-HTML-CSS-JS/
 5. [Code comments and KSS documentation](#5-code-comments-and-documentation-kss-and-jsdoc)
 6. [Links to sources](#6-links-to-sources)
 7. [SEO Report](#7-seo-report)
-
----
 
 ## DESCRIPTION
 
@@ -120,8 +116,6 @@ The project is an extensive website with a rich set of functions, the ability to
 
 **Project Logo:**
 ![Conclusions](img/description/photo2.webp)
-
----
 
 ## 2. Defining the problem to be implemented
 
@@ -179,8 +173,6 @@ Providing users with a flexible and easy-to-modify template that can be used for
 In summary, the project uses the provided HTML, CSS and JavaScript files to create a versatile, adaptive, intuitive and efficient website template that can be used in various contexts and adapted to the needs of users.
 The problem to be solved in this way, together with the proposed solutions, provides a solid foundation for the design of a website template that is intended to serve educational and practical purposes for a wide group of users.
 
----
-
 ## 3. Proposal for solving the problem
 
 Based on the analysis of provided HTML/CSS codes, such as `home.html`, `faq.html`, `productFirst.html` and others, here are the proposed methods to solve the problem of creating a universal and effective website template for a student project, while JavaScript will also be used, which will be connected to the API.
@@ -224,8 +216,6 @@ Based on the analysis of provided HTML/CSS codes, such as `home.html`, `faq.html
 ### Summary:
 
 The project involves the creation of a universal, responsive and interactive website template that is easy to adapt and develop. Key elements such as modular structure, responsive design and interactive components are designed to increase user engagement and facilitate content management. The approach taken aims to provide a template that is user-friendly, regardless of technical skills, and can be used in a variety of educational, personal or business contexts.
-
----
 
 # 4. Responsiveness testing and validation
 
@@ -499,8 +489,6 @@ According to the documentation, the website was subjected to rigorous tests of f
 
 Each of these tests plays a key role in ensuring quality and professionalism in website design. Good results in performance and SEO tests are especially important for end users and for the website's positioning in search engines. However, CSS and HTML validation results are important from a development perspective because they confirm that the code is well written and will be easier to maintain and develop. Accessibility is important to ensure that all users, regardless of their ability, can use the site. The results achieved indicate that the template is already at a high level, but also point to areas that can be further improved in the future.
 
----
-
 ## 5. Code comments and documentation KSS and jsDoc
 
 The code is commented in a way that is intended to provide clear and readable information about each section of the code. Comments are used to describe what each block of code does and what its main purposes and functions are. This helps developers understand the structure and operation of the code and facilitates maintenance and possible modifications in the future.
@@ -540,8 +528,6 @@ All graphics used in the project are generated using DALL-E, a modern AI tool fo
 
 To sum up, code documentation, along with systematic commenting, the use of KSS and JSDoc, and unique AI graphics, create a solid and accessible foundation for the project. Everything works properly and efficiently, ensuring high quality and ease of further development and adaptation of the project.
 
----
-
 ## 6. Links to sources
 
 - As for the icons used in the navigation, they were obtained from the [Flaticon](https://www.flaticon.com/) website.
@@ -557,8 +543,6 @@ To sum up, code documentation, along with systematic commenting, the use of KSS 
 - Commit history: [Link to GitHub repository](https://github.com/dawidolko/WidgetMart-Project-HTML-CSS-JS/commits/main)
 
 ![Links to sources](img/description/photo46.webp)
-
----
 
 ## 7. SEO Report
 
@@ -614,16 +598,20 @@ Here are the results shown in the screenshot, using the data from the photo:
 
 Overall, the Lighthouse report shows that the site largely meets performance and SEO standards very well, although there are some areas, particularly accessibility and best practices, that have room for improvement.
 
----
-
-## ♿ Accessibility
+## Accessibility
 
 An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
 
-## ❤️ Support
+## Support
 
 Like the project? You can support it with [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
 
-## 📄 License
+## License
 
-MIT © [Dawid Olko](https://dawidolko.pl)
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl).
+
+## Author
+
+**Dawid Olko**, Fullstack / AI Developer
+
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
